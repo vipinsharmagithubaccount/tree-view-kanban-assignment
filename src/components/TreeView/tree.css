@@ -1,0 +1,290 @@
+.tree {
+  font-family: sans-serif;
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.tree-node-wrapper {
+  position: relative;
+  margin-left: 0;
+}
+
+.tree-node {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.tree-line {
+  position: absolute;
+  background: #999;
+}
+
+.tree-line.vertical {
+  left: 20px;
+  top: -8px;
+  width: 2px;
+  height: 16px;
+}
+
+.tree-line.vertical.last {
+  height: 8px;
+}
+
+.tree-line.horizontal {
+  left: 20px;
+  top: 8px;
+  width: 24px;
+  height: 2px;
+}
+
+/* Dashed lines for root's direct children */
+.tree-children.level-1 .tree-line.vertical,
+.tree-children.level-1 .tree-line.horizontal {
+  background: repeating-linear-gradient(
+    to bottom,
+    #999 0px,
+    #999 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  background-size: 2px 8px;
+}
+
+.tree-children.level-1 .tree-line.horizontal {
+  background: repeating-linear-gradient(
+    to right,
+    #999 0px,
+    #999 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  background-size: 8px 2px;
+}
+
+.tree-line.vertical-extension {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  width: 2px;
+  height: calc(100% - 24px);
+  background: #999;
+}
+
+.tree-children.level-1 .tree-line.vertical-extension {
+  background: repeating-linear-gradient(
+    to bottom,
+    #999 0px,
+    #999 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  background-size: 2px 8px;
+}
+
+.tree-children {
+  margin-left: 40px;
+  position: relative;
+}
+
+.tree-children.level-1::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #999 0px,
+    #999 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  background-size: 2px 8px;
+}
+
+.tree-children:not(.level-1)::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #999;
+}
+
+.node-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+  position: relative;
+}
+
+.expand-toggle-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  color: #666;
+}
+
+.expand-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.expand-toggle-placeholder {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.node-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+.node-icon:active {
+  cursor: grabbing;
+}
+
+.node-icon.root {
+  background: #4A90E2;
+}
+
+.node-icon.child {
+  background: #7ED321;
+}
+
+.node-label-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 6px 8px;
+  min-width: 120px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.node-label {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+  cursor: text;
+  user-select: text;
+}
+
+.node-label-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  padding: 0;
+  font-family: inherit;
+}
+
+.node-add-btn {
+  background: #4A90E2;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.node-add-btn:hover {
+  background: #357ABD;
+}
+
+.node-delete-btn {
+  background: #E24A4A;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.node-delete-btn:hover {
+  background: #C0392B;
+}
+
+.tree-node-wrapper.dragging {
+  opacity: 0.5;
+}
+
+.tree-node-wrapper.drop-over .node-label-box {
+  border: 2px dashed #4A90E2;
+}
+
+.node-drag-overlay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.8;
+}
+
+.root-node .tree-node {
+  margin-left: 0;
+}
+
+.add-child-input-wrapper {
+  margin-left: 32px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.add-child-input {
+  padding: 6px 8px;
+  border: 1px solid #4A90E2;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  width: 200px;
+  outline: none;
+}
+
+.add-child-input:focus {
+  border-color: #357ABD;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
